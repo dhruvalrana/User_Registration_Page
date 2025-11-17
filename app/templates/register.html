@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - User Registration System{% endblock %}
+
+{% block content %}
+<h2>Create a New Account</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    {% if form.non_field_errors %}
+        <div class="message" style="background-color: #fee; color: #c33; border-color: #f99;">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            
+            {% if field.errors %}
+                <ul class="errorlist">
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            
+            {% if field.help_text %}
+                <div class="helptext">
+                    {{ field.help_text|safe }}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <div class="button-group" style="margin-top: 2rem;">
+        <input type="submit" value="Register">
+    </div>
+</form>
+
+<div class="link-section">
+    <p>Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
+</div>
+{% endblock %}

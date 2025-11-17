@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - User Registration System{% endblock %}
+
+{% block content %}
+<h2>Your Profile</h2>
+
+<div class="user-info">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email|default:"Not set" }}</p>
+    <p><strong>First Name:</strong> {{ user.first_name|default:"Not set" }}</p>
+    <p><strong>Last Name:</strong> {{ user.last_name|default:"Not set" }}</p>
+    <p><strong>Account Created:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+    <p><strong>Last Login:</strong> {% if user.last_login %}{{ user.last_login|date:"F d, Y H:i" }}{% else %}Never{% endif %}</p>
+</div>
+
+<div class="button-group" style="margin-top: 2rem;">
+    <a href="{% url 'home' %}" style="padding: 0.75rem 1.5rem; background-color: #667eea; color: white; text-decoration: none; border-radius: 4px; font-weight: 500;">
+        Back to Home
+    </a>
+    <a href="{% url 'logout' %}" style="padding: 0.75rem 1.5rem; background-color: #dc3545; color: white; text-decoration: none; border-radius: 4px; font-weight: 500;">
+        Logout
+    </a>
+</div>
+{% endblock %}

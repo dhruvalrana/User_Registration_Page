@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - User Registration System{% endblock %}
+
+{% block content %}
+<h1>Welcome to User Registration System</h1>
+
+{% if user.is_authenticated %}
+    <div class="user-info">
+        <p>👋 Hello, <strong>{{ user.username }}</strong>!</p>
+        <p>You are logged in to your account.</p>
+    </div>
+    <p style="text-align: center; color: #666; margin-top: 2rem;">
+        Visit your <a href="{% url 'profile' %}" style="color: #667eea; font-weight: bold;">profile page</a> to see your account details.
+    </p>
+{% else %}
+    <div style="text-align: center;">
+        <p style="color: #666; margin-bottom: 2rem; line-height: 1.6;">
+            This is a simple user registration and authentication system built with Django.
+            You can create an account, log in, and view your profile.
+        </p>
+        <div class="button-group" style="margin-top: 2rem;">
+            <a href="{% url 'register' %}" style="padding: 0.75rem 1.5rem; background-color: #667eea; color: white; text-decoration: none; border-radius: 4px; font-weight: 500;">
+                Create Account
+            </a>
+            <a href="{% url 'login' %}" style="padding: 0.75rem 1.5rem; background-color: #764ba2; color: white; text-decoration: none; border-radius: 4px; font-weight: 500;">
+                Sign In
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
